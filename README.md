@@ -143,8 +143,8 @@ terms. The retired paid-licence plan is kept as history in
 
 What that means in practice:
 
-- The library is written and maintained by one person. There is no company behind it, no
-  support contract and no service level. Bug reports and questions go to the
+- The library is written and maintained by one person, with no company behind it. The licence
+  includes no support contract and no service level. Bug reports and questions go to the
   [issue tracker](https://github.com/schulluk/ebicsclient/issues) and are answered on a
   best-effort basis.
 - It is a protocol library, not a financial service. It transports the orders and statements
