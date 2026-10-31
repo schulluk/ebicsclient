@@ -33,8 +33,8 @@ The channel governs how the **pain.002 status message** is delivered back.
 
 After a pain.001 upload the simulation emits **camt.053.001.08**, which matches our download BTF
 (`EOP / CH / camt.053 / 08 / ZIP`, `models.CAMT_053`). Credits simulated from a CSV uploaded
-over EBICS come back as version 04 regardless (see the simulation section). Uploads (M3) target
-**pain.001.001.09.ch.03**.
+over EBICS come back as version 04 regardless: by design, ZKB confirmed on 2026-10-30 (see the
+simulation section). Uploads (M3) target **pain.001.001.09.ch.03**.
 
 ### pain.002 (Überweisung)
 
@@ -77,7 +77,9 @@ These are the entries our camt.053 parser will encounter in the downloaded state
 | LSV collective resolutions, credits (camt.054 LSV) | ✅ | delivered as a separate camt.054 |
 | Collective resolutions, payment orders (camt.054) | ✅ | delivered as a separate camt.054 |
 
-The page sets no camt version per message: *Simulation nach* above is the only version setting.
+The page sets no camt version per message: *Simulation nach* above is the only version setting,
+and CSV simulations over EBICS ignore it (the order type's BTF parameter overrides it; ZKB,
+2026-10-30, see the simulation section).
 
 ### QR-Rechnung (QR-bill collection)
 
@@ -148,6 +150,13 @@ Three platform behaviours to know:
   tuples still `090005`). So the version-08 documents of these variants are read correctly,
   but their delivery over EBICS in version 08 remains unverified. The web list of uploaded
   files also shows each EBICS upload, with its own result archive.
+  ZKB support answered on 2026-10-30 (inquiry of 2026-10-28), after consulting its IT: for
+  EBICS the simulation to camt.05x.001.08 is currently not possible, because the BTF
+  parameter always points to the old format and overrides the setting stored in the database.
+  The CSV simulation exists mainly to produce the formats as new input files, so version 08
+  is available only through the web application, and no change in behaviour is planned.
+  Version 08 of `XQRR`/`XSCR`/`XDDD` can therefore not be obtained over EBICS on this
+  platform.
 - **Each collective-resolution ZIP held its document twice** (byte-identical, same
   notification ID), while the `XTD` archive held one copy. The parser returns what the bank
   sent, so a caller summing camt.054 amounts must de-duplicate by notification ID.
@@ -316,9 +325,12 @@ rightly, as the 2026-10-26 correction above shows.
 1. ~~Ask ZKB support why EBICS-submitted pain.001 files are never processed~~ — resolved
    2026-10-26: the cause was the client's A006 signature, not the platform (see above).
 2. ~~camt.054 booking advices~~ — parsed live since 2026-10-26 (see the simulation section),
-   with the single transactions of each collective booking (`Entry.transactions`). Still
-   open: credits simulated over EBICS arrive as camt version 04 although *Simulation nach*
-   says camt.05x.001.08 (checked 2026-10-28), so version 08 of `XQRR`/`XSCR`/`XDDD` has not
-   been delivered over EBICS yet. The web upload produces version 08 but does not deliver
-   it over EBICS. Next: ask ZKB support, or retry after the 2009 versions are switched off on
-   21 Nov 2026.
+   with the single transactions of each collective booking (`Entry.transactions`).
+   ~~Credits simulated over EBICS arrive as camt version 04 although *Simulation nach* says
+   camt.05x.001.08~~ — closed 2026-10-30 as a platform limitation: ZKB support confirmed that
+   the CSV simulation over EBICS always uses the old format (its BTF parameter overrides the
+   setting) and that no change is planned. Version 08 of `XQRR`/`XSCR`/`XDDD` therefore
+   cannot be tested over EBICS at ZKB: the web upload produces version 08, which the parser
+   reads, but those documents never reach the EBICS queue. Their constants stay out of the
+   regular API ([docs/06](06-engineering-conventions.md)); the switch-off of the 2009 versions
+   on 21 Nov 2026 is not expected to change this.
