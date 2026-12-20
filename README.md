@@ -110,7 +110,7 @@ decision in [docs/04](https://github.com/schulluk/ebicsclient/blob/main/docs/04-
 | Doc | Contents |
 |---|---|
 | [docs/01-protocol-and-formats.md](https://github.com/schulluk/ebicsclient/blob/main/docs/01-protocol-and-formats.md) | EBICS/H005 background, the two regulatory deadlines, message formats |
-| [docs/02-licensing-strategy.md](https://github.com/schulluk/ebicsclient/blob/main/docs/02-licensing-strategy.md) | Licence: Apache-2.0 since 2.0.0; the retired dual-licensing plan, kept as history |
+| [docs/02-licensing-strategy.md](https://github.com/schulluk/ebicsclient/blob/main/docs/02-licensing-strategy.md) | Licence: Apache-2.0 since 2.0.0; the dependency and clean-implementation rules that keep it so |
 | [docs/03-library-landscape.md](https://github.com/schulluk/ebicsclient/blob/main/docs/03-library-landscape.md) | Existing EBICS libraries and the gap this library fills |
 | [docs/04-implementation-plan.md](https://github.com/schulluk/ebicsclient/blob/main/docs/04-implementation-plan.md) | Scope, modules, the two hard parts, build order, test strategy |
 | [docs/05-zkb-onboarding.md](https://github.com/schulluk/ebicsclient/blob/main/docs/05-zkb-onboarding.md) | The INI/HIA + signed-letter ceremony, re-initialisation, ZKB order params |
@@ -138,7 +138,8 @@ for any use, commercial or not: see
 [LICENSE](https://github.com/schulluk/ebicsclient/blob/main/LICENSE) and
 [NOTICE](https://github.com/schulluk/ebicsclient/blob/main/NOTICE). Versions up to 1.9.0 were
 published under the PolyForm Noncommercial License 1.0.0; use 2.0.0 or later for the Apache
-terms. The retired paid-licence plan is kept as history in
+terms. The rules that keep the code under that licence clean, permissive dependencies and an
+implementation written from the specification, are in
 [docs/02-licensing-strategy.md](https://github.com/schulluk/ebicsclient/blob/main/docs/02-licensing-strategy.md).
 
 What that means in practice:

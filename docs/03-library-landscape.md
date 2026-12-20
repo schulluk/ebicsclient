@@ -14,11 +14,11 @@ No existing option is both pure-Python and openly licensed, which is the gap thi
 ## Why we build our own
 
 - **Stack fit:** pure Python — no PHP or JVM runtime to operate alongside a Python application.
-- **Open and unrestricted:** no per-seat fees or feature gates; usable for recent statements.
+- **Open and unrestricted:** Apache-2.0, no per-seat fees or feature gates; usable for recent
+  statements (see [02-licensing-strategy.md](02-licensing-strategy.md)).
 - **Low maintenance:** EBICS is a stable, formally versioned standard. Scoped to download-only + camt.053,
   the surface is small and changes rarely; the occasional format/version bumps are pre-announced (we track
   the Nov 2025 / Nov 2026 deadlines).
-- **It becomes a product** (see [02-licensing-strategy.md](02-licensing-strategy.md)).
 
 ## The honest cost
 
