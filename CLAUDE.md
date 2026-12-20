@@ -2,7 +2,7 @@
 
 This repo is a **from-scratch, pure-Python EBICS 3.0 (H005) client library**. Free software under
 the Apache License 2.0 since 2.0.0 (versions up to 1.9.0 were PolyForm Noncommercial with a paid
-commercial licence; that model was retired on 2026-10-31, see doc 02). The library is bank- and
+commercial licence; that model was retired on 2026-10-31). The library is bank- and
 app-agnostic; ZKB is the first bank targeted for protocol validation.
 
 ## The bar: this software moves money

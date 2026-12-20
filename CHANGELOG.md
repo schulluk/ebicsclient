@@ -8,6 +8,12 @@ and 1.3.1 were never published.
 
 ## [Unreleased]
 
+### Changed
+
+- [docs/02](docs/02-licensing-strategy.md) holds the licence and the rules that keep it clean:
+  permissive dependencies only, an implementation written from the specification, and no
+  licence keys. The retired paid-licence plan is no longer part of the documentation.
+
 ## [2.0.0] - 2026-10-31
 
 ### Changed
